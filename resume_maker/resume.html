@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for professional look */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f9;
+        }
+        .input-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .resume-output {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            min-height: 80vh;
+        }
+        
+        /* Section Title with Underline and Icon Styling */
+        .section-title {
+            color: #0077b6; /* Professional blue or deep gray */
+            border-bottom: 2px solid #0077b6; /* Add a blue underline */
+            padding-bottom: 2px;
+            margin-bottom: 8px; /* Space below the line */
+            font-weight: 700;
+            font-size: 1.125rem; /* Equivalent to text-xl in Tailwind */
+            display: flex;
+            align-items: center;
+        }
+        .section-title svg {
+            margin-right: 8px; /* Space between icon and text */
+            width: 20px;
+            height: 20px;
+            color: #0077b6;
+        }
+
+
+        /* --- PRINT STYLES --- */
+        @media print {
+            /* Hide the input panel and the button when printing */
+            .input-card, #printButton, #copyMessage {
+                display: none !important;
+            }
+            /* Remove background and shadow from the body and resume output for a clean white page */
+            body {
+                background-color: #ffffff;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .resume-output {
+                box-shadow: none !important;
+                /* Ensure the resume takes full width on print */
+                width: 100% !important;
+                max-width: none !important;
+                min-height: auto !important;
+                padding: 0 !important; /* Adjust padding for print layout */
+                margin: 0 !important;
+            }
+            /* Adjust the layout to be a single column for printing */
+            .max-w-7xl.mx-auto.grid {
+                display: block !important;
+            }
+            .lg\:col-span-2 {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <div class="lg:col-span-1 bg-white p-6 rounded-xl input-card">
+            <h2 class="text-xl font-semibold mb-4 border-b pb-2 text-gray-700">Enter Details</h2>
+
+            <form id="resumeForm" class="space-y-4">
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="font-medium text-sm text-gray-600 mb-2">Contact Info</p>
+                    <input type="text" id="name" placeholder="Enter Your Full Name" class="w-full p-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500 mb-2" required>
+                    <input type="email" id="email" placeholder="Email" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="tel" id="phone" placeholder="Phone Number (e.g. 0123456789)" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="url" id="linkedin" placeholder="LinkedIn Profile URL" class="w-full p-2 border rounded-lg">
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="font-medium text-sm text-gray-600 mb-2">Summary (4-5 Lines)</p>
+                    <textarea id="summary" placeholder="Write a summary highlighting skills & goals." rows="4" class="w-full p-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500"></textarea>
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="font-medium text-sm text-gray-600 mb-2">Skills (Comma Separated)</p>
+                    <input type="text" id="skills" placeholder="HTML, JavaScript, Python, Leadership" class="w-full p-2 border rounded-lg focus:ring-blue-500 focus:border-blue-500">
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="font-medium text-sm text-gray-600 mb-2">Work Experience 1 (Latest Full-Time Job)</p>
+                    <input type="text" id="job_title" placeholder="Job Title (e.g., Software Developer)" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="company" placeholder="Company Name" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="job_dates" placeholder="Dates (e.g., Jan 2022 - Present)" class="w-full p-2 border rounded-lg mb-2">
+                    <textarea id="job_desc" placeholder="3-4 bullet points of responsibilities and achievements. (Each on a new line)" rows="3" class="w-full p-2 border rounded-lg"></textarea>
+                </div>
+                
+                <div class="p-3 bg-gray-100 rounded-lg border border-gray-200">
+                    <p class="font-medium text-sm text-gray-600 mb-2">Work Experience 2 (Optional)</p>
+                    <input type="text" id="job2_title" placeholder="Job/Internship Title" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="job2_company" placeholder="Company Name" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="job2_dates" placeholder="Dates (e.g., May 2021 - Dec 2021)" class="w-full p-2 border rounded-lg mb-2">
+                    <textarea id="job2_desc" placeholder="2-3 key accomplishments. (Each on a new line)" rows="2" class="w-full p-2 border rounded-lg"></textarea>
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="font-medium text-sm text-gray-600 mb-2">Internship Details (Optional, if not covered above)</p>
+                    <input type="text" id="intern_title" placeholder="Internship Title (e.g., Marketing Intern)" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="intern_company" placeholder="Company Name" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="intern_dates" placeholder="Dates (e.g., May 2023 - Aug 2023)" class="w-full p-2 border rounded-lg mb-2">
+                    <textarea id="intern_desc" placeholder="2-3 key accomplishments. (Each on a new line)" rows="2" class="w-full p-2 border rounded-lg"></textarea>
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="font-medium text-sm text-gray-600 mb-2">Project 1 Details (Latest/Best Project)</p>
+                    <input type="text" id="project_name" placeholder="Project Name (e.g., Dynamic Resume Maker)" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="project_tech" placeholder="Technologies Used (e.g., HTML, CSS, JavaScript)" class="w-full p-2 border rounded-lg mb-2">
+                    <textarea id="project_desc" placeholder="1-2 bullet points: Goal and Outcome. (Each on a new line)" rows="2" class="w-full p-2 border rounded-lg"></textarea>
+                </div>
+                
+                <div class="p-3 bg-gray-100 rounded-lg border border-gray-200">
+                    <p class="font-medium text-sm text-gray-600 mb-2">Project 2 Details (Optional)</p>
+                    <input type="text" id="project2_name" placeholder="Project Name (e.g., E-commerce Platform)" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="project2_tech" placeholder="Technologies Used (e.g., React, Node.js, MongoDB)" class="w-full p-2 border rounded-lg mb-2">
+                    <textarea id="project2_desc" placeholder="1-2 bullet points: Goal and Outcome. (Each on a new line)" rows="2" class="w-full p-2 border rounded-lg"></textarea>
+                </div>
+
+                <div class="p-3 bg-gray-50 rounded-lg">
+                    <p class="font-medium text-sm text-gray-600 mb-2">Education</p>
+                    
+                    <input type="text" id="degree" placeholder="Highest Degree (e.g., B.Tech Computer Science)" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="institution" placeholder="University/College Name" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="edu_year" placeholder="Graduation Year (e.g., 2023)" class="w-full p-2 border rounded-lg mb-4">
+                    
+                    <input type="text" id="diploma_course" placeholder="Diploma/Certification (e.g., Web Development Diploma)" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="diploma_institution" placeholder="Diploma Institution Name" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="diploma_year" placeholder="Diploma Year (e.g., 2020)" class="w-full p-2 border rounded-lg mb-4">
+
+                    <input type="text" id="hsc_school" placeholder="HSC/Intermediate School" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="hsc_year" placeholder="HSC/Intermediate Year (e.g., 2019)" class="w-full p-2 border rounded-lg mb-4">
+                    
+                    <input type="text" id="ssc_school" placeholder="Class 10/SSC School Name" class="w-full p-2 border rounded-lg mb-2">
+                    <input type="text" id="ssc_year" placeholder="Class 10/SSC Year (e.g., 2017)" class="w-full p-2 border rounded-lg">
+                </div>
+
+            </form>
+            
+             <button id="printButton" class="mt-6 w-full bg-red-600 hover:bg-red-700 text-white font-bold py-3 px-4 rounded-xl transition duration-300 shadow-md">
+                 <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 inline-block mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m0 0l-2 2h10l-2-2m-3 0V9a1 1 0 00-1-1H9a1 1 0 00-1 1v8m5-12v6m0 0v6" />
+                </svg>
+                 Save as PDF
+             </button>
+             <p id="copyMessage" class="mt-2 text-center text-sm text-green-600 opacity-0 transition-opacity duration-300"></p>
+        </div>
+
+        <div class="lg:col-span-2 bg-white p-6 md:p-10 rounded-xl resume-output border border-gray-200">
+            <div id="resumePreview" class="prose max-w-none">
+                <p class="text-center text-gray-500 italic">Start entering your details, and your resume will appear here!</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        // JavaScript for real-time resume generation and printing
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('resumeForm');
+            const preview = document.getElementById('resumePreview');
+            const printButton = document.getElementById('printButton'); 
+
+            // Function to get the description list for an experience/project
+            const getDescList = (desc) => {
+                if (!desc.trim()) return '';
+                return `
+                    <ul class="list-disc list-inside ml-4 text-sm text-gray-700 space-y-1 mt-1">
+                        ${desc.split('\n').map(line => line.trim() ? `<li>${line.trim()}</li>` : '').join('')}
+                    </ul>
+                `;
+            };
+
+            // Function to render a single work experience entry
+            const renderExperienceEntry = (title, company, dates, desc) => {
+                if (!title && !company) return '';
+                return `
+                    <div class="mt-2">
+                        <div class="flex justify-between items-start text-sm">
+                            <h3 class="font-bold text-gray-800">${title || 'JOB/INTERNSHIP TITLE'} at ${company || 'COMPANY NAME'}</h3>
+                            <span class="font-medium text-gray-600">${dates || 'MONTH YEAR - MONTH YEAR'}</span>
+                        </div>
+                        ${getDescList(desc)}
+                    </div>
+                `;
+            };
+
+            // Function to render a single project entry
+            const renderProjectEntry = (name, tech, desc) => {
+                if (!name && !desc) return '';
+                return `
+                    <div class="mt-2">
+                        <div class="flex justify-between items-start text-sm">
+                            <h3 class="font-bold text-gray-800">${name || 'PROJECT NAME'}</h3>
+                            <span class="font-medium text-gray-600">${tech ? `(${tech})` : ''}</span>
+                        </div>
+                        ${getDescList(desc)}
+                    </div>
+                `;
+            };
+
+            // Function to render the resume from form data
+            const renderResume = () => {
+                const data = {
+                    name: document.getElementById('name').value.toUpperCase() || 'YOUR FULL NAME',
+                    email: document.getElementById('email').value,
+                    phone: document.getElementById('phone').value,
+                    linkedin: document.getElementById('linkedin').value,
+
+                    summary: document.getElementById('summary').value,
+                    skills: document.getElementById('skills').value,
+
+                    // Experience 1
+                    job_title: document.getElementById('job_title').value,
+                    company: document.getElementById('company').value,
+                    job_dates: document.getElementById('job_dates').value,
+                    job_desc: document.getElementById('job_desc').value.trim(),
+
+                    // Experience 2 (New)
+                    job2_title: document.getElementById('job2_title').value,
+                    job2_company: document.getElementById('job2_company').value,
+                    job2_dates: document.getElementById('job2_dates').value,
+                    job2_desc: document.getElementById('job2_desc').value.trim(),
+
+                    // Internship (Existing)
+                    intern_title: document.getElementById('intern_title').value,
+                    intern_company: document.getElementById('intern_company').value,
+                    intern_dates: document.getElementById('intern_dates').value,
+                    intern_desc: document.getElementById('intern_desc').value.trim(),
+
+                    // Project 1
+                    project_name: document.getElementById('project_name').value,
+                    project_tech: document.getElementById('project_tech').value,
+                    project_desc: document.getElementById('project_desc').value.trim(),
+
+                    // Project 2 (New)
+                    project2_name: document.getElementById('project2_name').value,
+                    project2_tech: document.getElementById('project2_tech').value,
+                    project2_desc: document.getElementById('project2_desc').value.trim(),
+
+                    // Education
+                    degree: document.getElementById('degree').value,
+                    institution: document.getElementById('institution').value,
+                    edu_year: document.getElementById('edu_year').value,
+                    
+                    diploma_course: document.getElementById('diploma_course').value,
+                    diploma_institution: document.getElementById('diploma_institution').value,
+                    diploma_year: document.getElementById('diploma_year').value,
+                    
+                    hsc_school: document.getElementById('hsc_school').value,
+                    hsc_year: document.getElementById('hsc_year').value,
+
+                    ssc_school: document.getElementById('ssc_school').value,
+                    ssc_year: document.getElementById('ssc_year').value,
+                };
+
+                // --- Contact Info Formatting ---
+                let formattedPhone = data.phone.trim();
+                if (formattedPhone) {
+                    formattedPhone = formattedPhone.replace(/\s/g, ''); 
+                    if (!formattedPhone.startsWith('+')) {
+                        formattedPhone = '+91 ' + formattedPhone; 
+                    } else if (formattedPhone.startsWith('+') && !formattedPhone.includes(' ')) {
+                        if (formattedPhone.length > 3) {
+                            formattedPhone = formattedPhone.substring(0, 3) + ' ' + formattedPhone.substring(3);
+                        }
+                    }
+                }
+                if (!formattedPhone.trim() || formattedPhone === '+91 ') {
+                    formattedPhone = '+91 0123456789';
+                }
+                
+                let html = `
+                    <div class="text-center mb-6">
+                        <h2 class="text-3xl font-extrabold text-gray-800">${data.name}</h2>
+                        <div class="text-sm text-gray-600 mt-1 space-x-4 flex justify-center flex-wrap">
+                            <span>${data.email || 'EMAIL HERE'}</span>
+                            <span class="text-gray-400">|</span>
+                            <span>${formattedPhone}</span> 
+                            ${data.linkedin ? `<span class="text-gray-400">|</span> <a href="${data.linkedin}" target="_blank" class="text-blue-600 hover:underline">${data.linkedin.replace(/(^\w+:|^)\/\//, '').replace('www.', '')}</a>` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                // --- Professional Summary ---
+                if (data.summary.trim()) {
+                    html += `
+                        <div class="mb-4">
+                            <div class="section-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 9h3.75M15 12h3.75M15 15h3.75M4.5 18a2.25 2.25 0 0 0 2.25 2.25h10.5A2.25 2.25 0 0 0 19.5 18V6a2.25 2.25 0 0 0-2.25-2.25H6.75A2.25 2.25 0 0 0 4.5 6v12Zm-2.25 0H21m-6-15h2.25v2.25H15V3.75ZM7.5 3.75h2.25v2.25H7.5V3.75ZM3 6h18" /></svg>
+                                PROFESSIONAL SUMMARY
+                            </div>
+                            <p class="text-gray-700 text-sm leading-relaxed">${data.summary.trim()}</p>
+                        </div>
+                    `;
+                }
+
+                // --- Skills Section ---
+                if (data.skills.trim()) {
+                    const skillsArray = data.skills.split(',').map(s => s.trim()).filter(s => s);
+                    if (skillsArray.length > 0) {
+                        html += `
+                            <div class="mb-4">
+                                <div class="section-title">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8.25 10.5h7.5A.75.75 0 0 1 16.5 11.25v4.5a.75.75 0 0 1-.75.75h-5.25a.75.75 0 0 1-.75-.75v-4.5a.75.75 0 0 1 .75-.75Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 16.894a8.6 8.6 0 0 1-1.353-.306c-.463-.122-.797-.565-.797-1.05v-2.12c0-.528.423-.956.95-.956h3.411m13.28 2.382a8.6 8.6 0 0 0-1.353-.306c-.463-.122-.797-.565-.797-1.05V10.74c0-.528.423-.956.95-.956h3.411" /><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.75h.008v.008H12V6.75Zm-3.75 0h.008v.008H8.25V6.75ZM15.75 6.75h.008v.008H15.75V6.75Z" /></svg>
+                                    SKILLS
+                                </div>
+                                <p class="text-sm text-gray-700">
+                                    <span class="font-bold text-gray-800">Key Technologies:</span> ${skillsArray.join(' | ')}
+                                </p>
+                            </div>
+                        `;
+                    }
+                }
+
+                // --- Work Experience Section (All entries) ---
+                if (data.job_title || data.company || data.job2_title || data.job2_company || data.intern_title || data.intern_company) {
+                    html += `<div class="mb-4">
+                                <div class="section-title">
+                                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M20.25 14.75l-7.5-7.5m7.5 7.5l-7.5 7.5m7.5-7.5h-3m-9 7.5h5.25c.531 0 1.05-.213 1.425-.589l1.425-1.425M5.25 4.5h5.25c.531 0 1.05.213 1.425.589l1.425 1.425" /></svg>
+                                    WORK EXPERIENCE
+                                </div>`;
+
+                    // 1. Job Entry 1 (Latest)
+                    html += renderExperienceEntry(data.job_title, data.company, data.job_dates, data.job_desc);
+
+                    // 2. Job Entry 2 (Additional)
+                    html += renderExperienceEntry(data.job2_title, data.job2_company, data.job2_dates, data.job2_desc);
+
+                    // 3. Internship Entry
+                    html += renderExperienceEntry(data.intern_title, data.intern_company, data.intern_dates, data.intern_desc);
+
+                    html += `</div>`; // Close Work Experience div
+                }
+                
+                // --- Projects Section (All entries) ---
+                if (data.project_name || data.project_desc || data.project2_name || data.project2_desc) {
+                    html += `
+                        <div class="mb-4">
+                            <div class="section-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 7.5l-4.5 4.5 4.5 4.5m10.5-9l4.5 4.5-4.5 4.5M10.875 18L13.125 6" /></svg>
+                                KEY PROJECTS
+                            </div>
+                    `;
+
+                    // 1. Project Entry 1
+                    html += renderProjectEntry(data.project_name, data.project_tech, data.project_desc);
+
+                    // 2. Project Entry 2 (New)
+                    html += renderProjectEntry(data.project2_name, data.project2_tech, data.project2_desc);
+
+                    html += `</div>`;
+                }
+
+
+                // --- Education Section ---
+                if (data.degree || data.institution || data.diploma_course || data.hsc_school || data.ssc_school) {
+                    html += `
+                        <div class="mb-4">
+                            <div class="section-title">
+                                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l7.5-7.5 7.5 7.5m-15 6l7.5-7.5 7.5 7.5" /></svg>
+                                EDUCATION
+                            </div>
+                    `;
+
+                    // 1. Highest Degree
+                    if (data.degree || data.institution) {
+                        html += `
+                            <div class="flex justify-between items-start text-sm mt-1">
+                                <h3 class="font-bold text-gray-800">${data.degree || 'DEGREE/COURSE'}</h3>
+                                <span class="font-medium text-gray-600">${data.edu_year || 'YEAR'}</span>
+                            </div>
+                            <p class="text-sm italic text-gray-700">${data.institution || 'INSTITUTION NAME'}</p>
+                        `;
+                    }
+                    
+                    // 2. Diploma
+                    if (data.diploma_course || data.diploma_institution) {
+                         html += `
+                            <div class="flex justify-between items-start text-sm mt-2">
+                                <h3 class="font-bold text-gray-800">${data.diploma_course || 'DIPLOMA/CERTIFICATION'}</h3>
+                                <span class="font-medium text-gray-600">${data.diploma_year || 'YEAR'}</span>
+                            </div>
+                            <p class="text-sm italic text-gray-700">${data.diploma_institution || 'INSTITUTION NAME'}</p>
+                        `;
+                    }
+
+                    // 3. Intermediate/HSC
+                    if (data.hsc_school) {
+                        html += `
+                            <div class="flex justify-between items-start text-sm mt-2">
+                                <h3 class="font-bold text-gray-800">HSC/Intermediate</h3>
+                                <span class="font-medium text-gray-600">${data.hsc_year || 'YEAR'}</span>
+                            </div>
+                            <p class="text-sm italic text-gray-700">${data.hsc_school}</p>
+                        `;
+                    }
+
+                    // 4. Class 10/SSC
+                    if (data.ssc_school) {
+                        html += `
+                            <div class="flex justify-between items-start text-sm mt-2">
+                                <h3 class="font-bold text-gray-800">Class 10 / SSC</h3>
+                                <span class="font-medium text-gray-600">${data.ssc_year || 'YEAR'}</span>
+                            </div>
+                            <p class="text-sm italic text-gray-700">${data.ssc_school}</p>
+                        `;
+                    }
+                    
+                    html += `</div>`; // Close Education div
+                }
+
+                preview.innerHTML = html;
+            };
+
+            // Event listener for real-time updates
+            form.addEventListener('input', renderResume);
+            
+            // Initial render
+            renderResume();
+
+            // Function to trigger the browser's print dialog (for PDF saving)
+            const saveAsPDF = () => {
+                window.print();
+            };
+
+            printButton.addEventListener('click', saveAsPDF);
+        });
+    </script>
+</body>
+</html>

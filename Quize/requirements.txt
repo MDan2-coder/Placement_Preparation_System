@@ -1,0 +1,6 @@
+openai
+streamlit
+python-dotenv
+matplotlib
+pandas
+streamlit-javascript
